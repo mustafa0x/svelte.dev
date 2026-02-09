@@ -1,21 +1,38 @@
+<script>
+	const left = [
+		{ src: new URL('./companies/mullvad.svg', import.meta.url).href, alt: 'Mullvad logo' },
+		{
+			src: new URL('./companies/stack-overflow.svg', import.meta.url).href,
+			alt: 'Stack Overflow logo',
+		},
+		{ src: new URL('./companies/yelp.svg', import.meta.url).href, alt: 'Yelp logo' },
+		{ src: new URL('./companies/square.svg', import.meta.url).href, alt: 'Square logo' },
+		{ src: new URL('./companies/apple.svg', import.meta.url).href, alt: 'Apple logo' },
+	]
+
+	const right = [
+		{ src: new URL('./companies/spotify.svg', import.meta.url).href, alt: 'Spotify logo' },
+		{ src: new URL('./companies/nyt.svg', import.meta.url).href, alt: 'New York Times logo' },
+		{ src: new URL('./companies/ikea.svg', import.meta.url).href, alt: 'Ikea logo' },
+		{ src: new URL('./companies/decathlon.svg', import.meta.url).href, alt: 'Decathlon logo' },
+		{ src: new URL('./companies/1password.svg', import.meta.url).href, alt: '1password logo' },
+	]
+</script>
+
 <div class="companies">
 	<div class="wing">
 		<div class="logos">
-			<enhanced:img class="logo" src="./companies/mullvad.svg" alt="Mullvad logo" />
-			<enhanced:img class="logo" src="./companies/stack-overflow.svg" alt="Stack Overflow logo" />
-			<enhanced:img class="logo" src="./companies/yelp.svg" alt="Yelp logo" />
-			<enhanced:img class="logo" src="./companies/square.svg" alt="Square logo" />
-			<enhanced:img class="logo" src="./companies/apple.svg" alt="Apple logo" />
+			{#each left as logo}
+				<img class="logo" src={logo.src} alt={logo.alt} loading="lazy" />
+			{/each}
 		</div>
 	</div>
 	<h2>used by companies you’ve heard of</h2>
 	<div class="wing">
 		<div class="logos">
-			<enhanced:img class="logo" src="./companies/spotify.svg" alt="Spotify logo" />
-			<enhanced:img class="logo" src="./companies/nyt.svg" alt="New York Times logo" />
-			<enhanced:img class="logo" src="./companies/ikea.svg" alt="Ikea logo" />
-			<enhanced:img class="logo" src="./companies/decathlon.svg" alt="Decathlon logo" />
-			<enhanced:img class="logo" src="./companies/1password.svg" alt="1password logo" />
+			{#each right as logo}
+				<img class="logo" src={logo.src} alt={logo.alt} loading="lazy" />
+			{/each}
 		</div>
 	</div>
 </div>

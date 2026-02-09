@@ -1,20 +1,15 @@
 {
-	"extends": "./.svelte-kit/tsconfig.json",
 	"compilerOptions": {
-		"allowJs": true,
-		"checkJs": true,
-		"esModuleInterop": true,
-		"forceConsistentCasingInFileNames": true,
+		"target": "ES2023",
+		"module": "ESNext",
+		"lib": ["ES2023", "DOM"],
+		"moduleResolution": "Bundler",
 		"resolveJsonModule": true,
-		"skipLibCheck": true,
-		"sourceMap": true,
+		"allowJs": true,
+		"checkJs": false,
 		"strict": true,
-		"moduleResolution": "bundler",
-		"rewriteRelativeImportExtensions": true
-	}
-	// Path aliases are handled by https://kit.svelte.dev/docs/configuration#alias
-	// except $lib which is handled by https://kit.svelte.dev/docs/configuration#files
-	//
-	// If you want to overwrite includes/excludes, make sure to copy over the relevant includes/excludes
-	// from the referenced tsconfig.json - TypeScript does not merge them in
+		"skipLibCheck": true,
+		"types": ["vite/client"]
+	},
+	"include": ["src/**/*.js", "src/**/*.ts", "src/**/*.svelte", "vite.config.ts"]
 }

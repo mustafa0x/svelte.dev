@@ -1,5 +1,7 @@
 <script>
-	import { Section } from '@sveltejs/site-kit/components';
+	import Section from '../../components/Section.svelte'
+
+	const summit = new URL('./summit.png', import.meta.url).href
 </script>
 
 <Section --max-width="200rem">
@@ -11,10 +13,11 @@
 	</p>
 
 	<figure>
-		<enhanced:img
+		<img
 			class="collage"
-			src="./summit.png?w=800;1200;2000;2800;4400"
+			src={summit}
 			alt="Photos by Marcel Cutts from the 2022 Svelte Summit in Stockholm"
+			loading="lazy"
 		/>
 		<figcaption>Photos by <a href="https://marcel.gg/">Marcel Cutts</a></figcaption>
 	</figure>

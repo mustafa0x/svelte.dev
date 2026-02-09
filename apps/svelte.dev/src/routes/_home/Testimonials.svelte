@@ -1,10 +1,13 @@
+<script>
+	const pronunciation = new URL('./svelte-pronunciation.svg', import.meta.url).href
+	const stack_overflow = new URL('./stack-overflow.png', import.meta.url).href
+	const state_of_js = new URL('./state-of-js-chart.png', import.meta.url).href
+	const flavio = new URL('./flavio-light.png', import.meta.url).href
+</script>
+
 <div class="outer">
 	<p class="definition">
-		<enhanced:img
-			class="pronunciation"
-			alt="Svelte pronunciation guide"
-			src="./svelte-pronunciation.svg"
-		/>
+		<img class="pronunciation" alt="Svelte pronunciation guide" src={pronunciation} />
 
 		<span class="description">
 			<span class="adjective"></span> attractively thin, graceful and stylish
@@ -27,24 +30,15 @@
 	<!-- svelte-ignore a11y_consider_explicit_label (the <enhanced:img> alt takes care of it)-->
 	<div class="screenshots">
 		<a href="https://survey.stackoverflow.co/2024/technology#2-web-frameworks-and-technologies">
-			<enhanced:img
-				class="screenshot"
-				alt="Stack Overflow 2024 Developer Survey"
-				src="./stack-overflow.png?w=1200,1600"
-			></enhanced:img>
+			<img class="screenshot" alt="Stack Overflow 2024 Developer Survey" src={stack_overflow} />
 		</a>
 
 		<a href="https://2024.stateofjs.com/en-US/libraries/front-end-frameworks/">
-			<enhanced:img
-				class="screenshot"
-				alt="State of JavaScript 2024"
-				src="./state-of-js-chart.png?w=1000,1400"
-			></enhanced:img>
+			<img class="screenshot" alt="State of JavaScript 2024" src={state_of_js} />
 		</a>
 
 		<a href="https://x.com/flaviocopes/status/1730895911864189299">
-			<enhanced:img class="screenshot" alt="Tweet from @flaviocopes" src="./flavio-light.png?w=800"
-			></enhanced:img>
+			<img class="screenshot" alt="Tweet from @flaviocopes" src={flavio} />
 		</a>
 	</div>
 </div>

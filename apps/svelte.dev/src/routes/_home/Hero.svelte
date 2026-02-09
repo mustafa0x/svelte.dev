@@ -1,48 +1,19 @@
 <script>
-	import { Icon } from '@sveltejs/site-kit/components';
-	// @ts-expect-error
-	import MachineDesktop from './svelte-machine-desktop.png?w=1200;2000;2800;4400&format=avif;webp;png;&as=picture';
-	// @ts-expect-error
-	import MachineMobile from './svelte-machine-mobile.png?w=960&format=avif;webp;png;&as=picture';
+	const machine_desktop = new URL('./svelte-machine-desktop.png', import.meta.url).href
 </script>
 
 <div class="hero">
 	<div class="hero-content">
 		<h1>web development for the rest of us</h1>
-		<a href="/docs" class="cta">get started <Icon name="arrow-right" /></a>
+		<a href="/docs" class="cta">get started →</a>
 	</div>
 
-	<picture class="machine">
-		<source
-			srcset={MachineDesktop.sources.avif}
-			width="3795"
-			height="993"
-			type="image/avif"
-			media="(min-width: 800px)"
-		/>
-		<source
-			srcset={MachineDesktop.sources.webp}
-			width="3795"
-			height="993"
-			type="image/webp"
-			media="(min-width: 800px)"
-		/>
-		<source
-			srcset={MachineDesktop.sources.png}
-			width="3795"
-			height="993"
-			type="image/png"
-			media="(min-width: 800px)"
-		/>
-		<source srcset={MachineMobile.sources.avif} width="2208" height="936" type="image/avif" />
-		<source srcset={MachineMobile.sources.webp} width="2208" height="936" type="image/webp" />
-		<source srcset={MachineMobile.sources.png} width="2208" height="936" type="image/png" />
-		<img
-			alt="The Svelte compiler packaging up your component code"
-			src={MachineMobile.img.src}
-			fetchpriority="high"
-		/>
-	</picture>
+	<img
+		class="machine"
+		alt="The Svelte compiler packaging up your component code"
+		src={machine_desktop}
+		fetchpriority="high"
+	/>
 </div>
 
 <style>
@@ -111,7 +82,7 @@
 		margin-bottom: 0.5em;
 	}
 
-	.machine img {
+	.machine {
 		position: absolute;
 		pointer-events: none;
 		width: 100%;
